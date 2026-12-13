@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — what the token would be worth today</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="dish" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Protocols with no token yet, priced by the neighbours whose token already trades.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category or chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <label class="toggle"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <select id="sort" aria-label="Sort by">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: years tokenless</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="boardWrap">
+    <table class="board">
+      <thead><tr>
+        <th class="r">#</th><th>Protocol</th><th>Category</th><th class="r">TVL</th>
+        <th class="r">7d</th><th class="r">Peer ×TVL</th><th class="r">Implied value</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot">Implied value = TVL × median mcap/TVL of token-trading peers in the same
+    category × growth × tokenless-endurance × chain-reach factors, all from the sealed
+    DefiLlama snapshot. A protocol here <em>records</em> no token; that is not proof it has none.
+    This board is a farming shortlist, not financial advice.</p>
+  </section>
+  <aside class="detail" id="detail"></aside>
+</main>
+
+<section class="trading">
+  <h2>Already trading — the peer set that sets the price, never ranked</h2>
+  <div class="chips" id="trading"></div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
